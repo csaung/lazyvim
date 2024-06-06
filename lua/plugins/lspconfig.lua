@@ -8,6 +8,17 @@ return {
           return vim.fn.getcwd()
         end,
       },
+      gopls = {
+        env = {
+          GOPACKAGESDRIVER = "./bazel/scripts/gopackagesdriver.sh",
+        },
+        directoryFilters = {
+          "-bazel-bin",
+          "-bazel-out",
+          "-bazel-testlogs",
+          "-bazel-Verkada-Backend",
+        },
+      },
     },
   },
 }
