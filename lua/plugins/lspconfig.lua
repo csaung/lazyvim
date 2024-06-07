@@ -1,12 +1,16 @@
 return {
   "neovim/nvim-lspconfig",
   opts = {
-    autoformat = false,
     servers = {
-      pyright = {
-        root_dir = function()
-          return vim.fn.getcwd()
-        end,
+      pylsp = {
+        settings = {
+          pylsp = {
+            plugins = {
+              pycodestyle = { enabled = false },
+              black = { enabled = true },
+            },
+          },
+        },
       },
       gopls = {
         env = {
