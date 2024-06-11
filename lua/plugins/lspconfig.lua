@@ -23,6 +23,9 @@ return {
           "-bazel-Verkada-Backend",
         },
       },
+      clangd = {
+        filetypes = { "c", "cpp", ".h", ".hpp" },
+      },
     },
   },
 }
