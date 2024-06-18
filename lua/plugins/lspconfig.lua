@@ -13,14 +13,18 @@ return {
         },
       },
       gopls = {
-        env = {
-          GOPACKAGESDRIVER = "./bazel/scripts/gopackagesdriver.sh",
-        },
-        directoryFilters = {
-          "-bazel-bin",
-          "-bazel-out",
-          "-bazel-testlogs",
-          "-bazel-Verkada-Backend",
+        settings = {
+          gopls = {
+            env = {
+              GOPACKAGESDRIVER = "./bazel/scripts/gopackagesdriver.sh",
+            },
+            directoryFilters = {
+              "-bazel-bin",
+              "-bazel-out",
+              "-bazel-testlogs",
+              "-bazel-Verkada-Backend",
+            },
+          },
         },
       },
       clangd = {
