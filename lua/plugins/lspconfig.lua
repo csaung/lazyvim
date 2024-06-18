@@ -12,21 +12,6 @@ return {
           },
         },
       },
-      gopls = {
-        settings = {
-          gopls = {
-            env = {
-              GOPACKAGESDRIVER = "./bazel/scripts/gopackagesdriver.sh",
-            },
-            directoryFilters = {
-              "-bazel-bin",
-              "-bazel-out",
-              "-bazel-testlogs",
-              "-bazel-Verkada-Backend",
-            },
-          },
-        },
-      },
       clangd = {
         filetypes = { "c", "cpp", ".h", ".hpp" },
       },
