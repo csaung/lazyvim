@@ -3,11 +3,31 @@ local lspconfig_opts = {
     clangd = {
       filetypes = { "c", "cpp", ".h", ".hpp" },
     },
+    pylsp = {
+      settings = {
+        pylsp = {
+          plugins = {
+            pyflakes = { enabled = false },
+            pylint = { enabled = false },
+          },
+        },
+      },
+    },
   },
 
   backend = {
     clangd = {
       filetypes = { "c", "cpp", ".h", ".hpp" },
+    },
+    pylsp = {
+      settings = {
+        pylsp = {
+          plugins = {
+            pyflakes = { enabled = false },
+            pylint = { enabled = false },
+          },
+        },
+      },
     },
     gopls = {
       settings = {
