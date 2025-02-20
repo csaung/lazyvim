@@ -1,5 +1,5 @@
-local lspconfig_opts = {
-  default = {
+local function get_env_opts()
+  local opts = {
     clangd = {
       filetypes = { "c", "cpp", ".h", ".hpp" },
     },
@@ -13,22 +13,9 @@ local lspconfig_opts = {
         },
       },
     },
-  },
+  }
 
-  backend = {
-    clangd = {
-      filetypes = { "c", "cpp", ".h", ".hpp" },
-    },
-    pylsp = {
-      settings = {
-        pylsp = {
-          plugins = {
-            pyflakes = { enabled = false },
-            pylint = { enabled = false },
-          },
-        },
-      },
-    },
+  local bazel_config = {
     gopls = {
       settings = {
         gopls = {
@@ -44,20 +31,20 @@ local lspconfig_opts = {
         },
       },
     },
-  },
-}
+  }
 
-local function get_env()
-  if vim.fn.getcwd() == "/Users/chris.aung/repos/Verkada-Backend" then
-    return lspconfig_opts["backend"]
+  if string.match(vim.fn.getcwd(), "Verkada%-Backend$") then
+    for k, v in pairs(bazel_config) do
+      opts[k] = v
+    end
   end
 
-  return lspconfig_opts["default"]
+  return opts
 end
 
 return {
   "neovim/nvim-lspconfig",
   opts = {
-    servers = get_env(),
+    servers = get_env_opts(),
   },
 }
